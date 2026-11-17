@@ -1,9 +1,9 @@
 ;;; -*- lexical-binding: t -*-
-(use-package reader
+(use-package emureader
   :bind
-  (:map reader-mode-map
-        ("d" . reader-dark-mode))
-  :hook (reader-mode .
+  (:map emureader-mode-map
+        ("d" . emureader-dark-mode))
+  :hook (emureader-mode .
 					 (lambda ()
                        (hl-line-mode 0)
                        (set-window-dedicated-p (selected-window) nil)
@@ -325,6 +325,23 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
 			  glm-5.2
 			  deepseek-v4-flash))
 
+  (gptel-make-gemini "Gemini"
+    :key #'gptel-api-key-from-auth-source
+    :models '(gemini-4-hydrogen
+              gemini-3.8-flash
+              gemini-3.5-flash-lite)
+    :stream t)
+
+  (gptel-make-openai "Groq"
+    :host "api.groq.com"
+    :endpoint "/openai/v1/chat/completions"
+    :stream t
+    :key #'gptel-api-key-from-auth-source
+    :models '(whisper-large-v3
+              qwen/qwen3.8-27b
+              openai/gpt-oss-20b
+              openai/gpt-oss-120b))
+
   (setq gptel-backend (gptel-get-backend "OpenRouter"))
   (setq gptel-model 'inclusionai/ling-3.0-flash-vl:free)
   ;; (setq gptel-backend (gptel-get-backend "SenseNova"))
@@ -356,12 +373,14 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
 (use-package gptel-quick
   :after embark
   :custom
-  (gptel-quick-backend (gptel-get-backend "Flash"))
-  (gptel-quick-model 'deepseek-v4-flash-ga-260731)
-  :bind (:map embark-region-map
-              ("?" . gptel-quick)
-              :map embark-identifier-map
-              ("?" . gptel-quick))
+  (gptel-quick-backend (gptel-get-backend "Groq"))
+  (gptel-quick-model 'openai/gpt-oss-120b)
+  :bind
+  (("C-c a q" . gptel-quick)
+   :map embark-region-map
+   ("?" . gptel-quick)
+   :map embark-identifier-map
+   ("?" . gptel-quick))
   :config
   (setq gptel-quick-system-message (lambda (count)
 								     (format "Explain in %d words or fewer in Chinese." count))))

@@ -90,7 +90,7 @@
    "emacs-consult-denote"
    "emacs-org-timegrid"
    "emacs-org-ql"
-   "emacs-reader"
+   "emacs-emureader"
    "emacs-nov"
    "emacs-cal-china-x"
    "emacs-elfeed"

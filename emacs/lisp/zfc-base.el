@@ -224,7 +224,7 @@
 (use-package emms
   :bind
   (("C-c m b" . emms-browser)
-   ("C-c m l" . emms-playlist-mode-go)
+   ("C-c m m" . emms-playlist-mode-go)
 
    ;; Add / play media
    ("C-c m a" . emms-add-directory-tree)
