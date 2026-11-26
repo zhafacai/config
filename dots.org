@@ -2238,7 +2238,7 @@ telegram
                               (seq-drop cols pos))))))
 #+end_src
 #+begin_src scheme :noweb-ref emacs-packages
-"emacs-majutsu-zfc"
+"emacs-majutsu"
 #+end_src
 diff-hl
 #+begin_src emacs-lisp
