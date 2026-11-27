@@ -8,4 +8,7 @@
                         ;; turn on olivetti if it's dots.org
                         (when (and (buffer-file-name)
                                    (string= (file-name-nondirectory (buffer-file-name)) "dots.org"))
-                          (olivetti-mode 1)))))))
+                          (olivetti-mode 1))))))
+
+ (nil .
+      ((eval . (add-to-list 'auto-mode-alist '("channels\\.lock" . scheme-mode))))))
