@@ -2,7 +2,7 @@
        (name 'guix)
        (url "https://mirror.nju.edu.cn/git/guix.git")
        (branch "master")
-       (commit "5d0bbaaf2ebc7b84bf0e031aca0ba1a77334e376")
+       (commit "3ebb64ed5881016a1db6eaea39f2dff9df736da4")
        (introduction
         (make-channel-introduction
          "9edb3f66fd807b096b48283debdcddccfea34bad"
@@ -12,7 +12,7 @@
        (name 'nonguix)
        (url "https://gitlab.com/nonguix/nonguix")
        (branch "master")
-       (commit "6b8897cd6f3223b158c070cdc9cc638279f8c337")
+       (commit "c34986e6b23c50844cf7153596322a1e89714640")
        (introduction
         (make-channel-introduction
          "897c1a470da759236cc11798f4e0a5f7d4d59fbc"
@@ -42,7 +42,7 @@
        (name 'saayix)
        (url "https://codeberg.org/look/saayix")
        (branch "main")
-       (commit "ab9f71fcee140b54922a8c70d7ce11c2e4197996")
+       (commit "79999425e3057ad7c458723ffe9b2c31d7e594d0")
        (introduction
         (make-channel-introduction
          "12540f593092e9a177eb8a974a57bb4892327752"
