@@ -12,7 +12,7 @@
        (name 'nonguix)
        (url "https://gitlab.com/nonguix/nonguix")
        (branch "master")
-       (commit "c34986e6b23c50844cf7153596322a1e89714640")
+       (commit "287587d47bad4463a3051d0226c2ca6959afecc9")
        (introduction
         (make-channel-introduction
          "897c1a470da759236cc11798f4e0a5f7d4d59fbc"
@@ -32,7 +32,7 @@
        (name 'rosenthal)
        (url "https://codeberg.org/hako/rosenthal.git")
        (branch "trunk")
-       (commit "6af9d5426fb8f33cb7109aed5b54eb31e2ca9a52")
+       (commit "07f3c47c023dae601f75433148489d3a291aa124")
        (introduction
         (make-channel-introduction
          "7677db76330121a901604dfbad19077893865f35"

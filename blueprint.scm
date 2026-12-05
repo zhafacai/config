@@ -105,16 +105,17 @@
     
     ($ "sops" "edit" file-path)))
 
-(define-command (build-emacs-packages-command args)
-  ((invoke "bep")
+(define-command (build-packages-command args)
+  ((invoke "pkg")
    (category 'system)
-   (synopsis "build emacs packages")
-   (help "[EMACS_PACKAGE]
-  Build emacs packages in mods."))
+   (synopsis "build package")
+   (help "[PACKAGE] [MODULE?]
+  Build emacs packages in module."))
   
   (and-let* (((not (null? args)))
-			 (name (car args))
-			 (file-path (format #f "(@ (zfc packages emacs-xyz) ~a)" name)))
+			 (package-name (car args))
+             (module-name (car (cdr args)))
+			 (file-path (format #f "(@ (zfc packages ~a) ~a)" (or module-name "emacs-xyz") package-name)))
     
     ($ "guix" "build" "-e" file-path "-L" "mods")))
 
@@ -122,7 +123,7 @@
  (commands
   (list
    edit-sops-command
-   build-emacs-packages-command
+   build-packages-command
    update-nix-command
    update-guix-command
    upgrade-nix-command
