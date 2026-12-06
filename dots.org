@@ -59,7 +59,7 @@ This file contains guix and emacs configuration which use templates.
   (load-theme 'oxocarbon :no-confirm))
 #+end_src
 #+begin_src scheme :noweb-ref emacs-packages
-"emacs-ef-themes"
+emacs-ef-themes/zfc
 #+end_src
 
 #+begin_src emacs-lisp
@@ -2781,7 +2781,6 @@ email
 *** The =zfc-tool.el= section about ewm
 #+begin_src emacs-lisp
 (use-package ewm
-  :disabled
   :bind
   (:map ewm-mode-map
         ("s-h" .	ewm-focus-left)

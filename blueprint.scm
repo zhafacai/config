@@ -111,13 +111,17 @@
    (synopsis "build package")
    (help "[PACKAGE] [MODULE?]
   Build emacs packages in module."))
-  
-  (and-let* (((not (null? args)))
-			 (package-name (car args))
-             (module-name (car (cdr args)))
-			 (file-path (format #f "(@ (zfc packages ~a) ~a)" (or module-name "emacs-xyz") package-name)))
-    
-    ($ "guix" "build" "-e" file-path "-L" "mods")))
+
+  (let* ((package-name (car args))
+         (module-name (or (and (pair? (cdr args))
+                               (cadr args))
+                          "emacs-xyz")))
+    ($ "guix" "build"
+       "-e" (format #f "(@ (zfc packages ~a) ~a)"
+                    module-name package-name)
+       "-L" "mods")))
+
+
 
 (blueprint
  (commands

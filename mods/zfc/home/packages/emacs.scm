@@ -12,7 +12,7 @@
 (define-public %zfc-emacs-deps
   (list
    "emacs-modus-themes"
-   "emacs-ef-themes"
+   emacs-ef-themes/zfc
    "emacs-spacious-padding"
    "emacs-logos"
    "emacs-olivetti"

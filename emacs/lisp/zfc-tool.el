@@ -503,7 +503,6 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   :after (notmuch org))
 
 (use-package ewm
-  :disabled
   :bind
   (:map ewm-mode-map
         ("s-h" .	ewm-focus-left)

@@ -2,7 +2,7 @@
        (name 'guix)
        (url "https://mirror.nju.edu.cn/git/guix.git")
        (branch "master")
-       (commit "1bd87e966838144c252042aa370bac7d361a43a3")
+       (commit "5d16df327a45ca8e2bca79f8e0d66d911bc12392")
        (introduction
         (make-channel-introduction
          "9edb3f66fd807b096b48283debdcddccfea34bad"
@@ -12,7 +12,7 @@
        (name 'nonguix)
        (url "https://gitlab.com/nonguix/nonguix")
        (branch "master")
-       (commit "287587d47bad4463a3051d0226c2ca6959afecc9")
+       (commit "7dfd201545cf44b9ded61d04a2b3f27b768a39c4")
        (introduction
         (make-channel-introduction
          "897c1a470da759236cc11798f4e0a5f7d4d59fbc"
@@ -32,7 +32,7 @@
        (name 'rosenthal)
        (url "https://codeberg.org/hako/rosenthal.git")
        (branch "trunk")
-       (commit "07f3c47c023dae601f75433148489d3a291aa124")
+       (commit "0c7b110f445ef15b2f0b10186236cc305ec448d7")
        (introduction
         (make-channel-introduction
          "7677db76330121a901604dfbad19077893865f35"
@@ -42,7 +42,7 @@
        (name 'saayix)
        (url "https://codeberg.org/look/saayix")
        (branch "main")
-       (commit "79999425e3057ad7c458723ffe9b2c31d7e594d0")
+       (commit "47eac2469da8ee23e94ebde45343da314b9ed117")
        (introduction
         (make-channel-introduction
          "12540f593092e9a177eb8a974a57bb4892327752"

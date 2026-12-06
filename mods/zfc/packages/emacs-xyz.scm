@@ -298,3 +298,17 @@
       (synopsis "Flash-style navigation for Emacs jump to any location with search labels.")
       (description "Flash-style navigation for Emacs jump to any location with search labels.")
       (license license:expat-0))))
+
+(define-public emacs-ef-themes/zfc
+  (package
+    (inherit emacs-ef-themes)
+    (version "2.3.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/protesilaos/ef-themes")
+              (commit version)))
+       (sha256
+        (base32
+         "0pkzvnfgcqn0v2mmyix0ri6qq684f3zd0a48fr3cb5rp7q2l3b3v"))))))
