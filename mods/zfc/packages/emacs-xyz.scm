@@ -312,3 +312,24 @@
        (sha256
         (base32
          "0pkzvnfgcqn0v2mmyix0ri6qq684f3zd0a48fr3cb5rp7q2l3b3v"))))))
+
+(define-public emacs-org-agent
+  (package
+    (name "emacs-org-agent")
+    (version "0.0.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/zhafacai/org-agent")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1n2s2637flkg0xabiz16yzwm22qw29msqhchlj425vr62my2a4hs"))))
+    (build-system emacs-build-system)
+    (propagated-inputs (list emacs-agent-shell))
+    (home-page "https://github.com/zhafacai/org-agent")
+    (synopsis "Agent for org entry.")
+    (description
+     "Hands Org TODO entries to agent-shell.")
+    (license license:gpl3+)))

@@ -9,6 +9,7 @@
   #:use-module (gnu packages bash)
   #:use-module (sops secrets)
   #:use-module (sops home services sops)
+  #:use-module (gnu home services shepherd)
   #:use-module (zfc home packages emacs)
   #:export (%zfc-emacs-config-files zfc-emacs-home))
 
@@ -85,6 +86,17 @@
                           (path "/run/user/1000/secrets/elfeed.org")
                           (output-type "binary")
                           (file (local-file "../../../secrets/elfeed.org"))
-                          (permissions #o400)))))))))))
+                          (permissions #o400))))))
+             (simple-service
+                'config-update-timer
+                home-shepherd-service-type
+                (list
+                 (shepherd-timer
+                  '(config-update)
+                  "0 13 * * *"
+                  #~(#$(file-append bash "/bin/bash")
+                     "-lc"
+                     "cd \"$HOME/config\" && blue udg && blue ude")
+                  #:documentation "Update ~/config every day at 13:00."))))))))
 
 zfc-emacs-home

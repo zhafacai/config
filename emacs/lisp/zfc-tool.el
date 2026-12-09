@@ -348,6 +348,68 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   ;; (setq gptel-model 'sensenova-6.8-flash-lite)
   )
 
+(use-package org-agent
+  ;; :load-path "/home/zfc/pore/org-agent"
+  :bind (("C-c a r" . org-agent-run)
+         ("C-c a k" . org-agent-abort)
+         ("C-c a l" . org-agent-log))
+
+  :custom
+  (org-agent-files-function #'org-agenda-files)
+
+  (org-agent-todo-keyword "WISH")
+
+  (org-agent-done-keyword "AIDO")
+
+  (org-agent-agent-config nil)
+
+  ;; Tool permission policy for the background shell.  nil asks for every tool
+  ;; call.  #'agent-shell-permission-allow-always runs unattended, letting the
+  ;; agent read and write your files.
+  (org-agent-permission-function nil)
+
+  ;; Called with a change plist; must return 'apply, 'apply-sections, 'skip or
+  ;; 'quit.  Anything else counts as 'skip, so a broken confirm function can
+  ;; never cause a write.
+  (org-agent-write-confirm-function #'org-agent-confirm-write-default)
+
+  ;; Same contract, for the separate "may the agent act" decision.
+  (org-agent-execute-confirm-function #'org-agent-confirm-execute-default)
+
+  ;; Seconds to wait for one agent turn, applied per turn.
+  (org-agent-timeout 600)
+
+  ;; non-nil shows the background shell buffer instead of hiding it.
+  (org-agent-display-shell nil)
+
+  ;; Tag added to entries handled automatically; tagged entries are skipped on
+  ;; later runs.  nil disables both.  Org tags cannot contain hyphens.
+  (org-agent-processed-tag "agent_done")
+
+  ;; Org drawer holding suggestions and results.  nil disables write-back.
+  (org-agent-result-drawer "ORG_AGENT")
+
+  ;; Called with a message string when a run finishes.  nil stays quiet.
+  (org-agent-notify-function #'message)
+
+  ;; Name of the progress buffer.
+  (org-agent-log-buffer-name "*org-agent*")
+
+  ;; Name of the buffer showing a change before it is written.
+  (org-agent-preview-buffer-name "*org-agent preview*")
+
+  :config
+  ;; Functions cannot be set through :custom.
+  ;; org-agent-skip-function takes the entry data alist (:marker :title :todo
+  ;; :level :path :properties :body :tags :file) and returns non-nil to skip.
+  (setq org-agent-skip-function
+        (lambda (entry)
+          (member "noagent" (map-elt entry :tags))))
+
+  ;; Function returning the agent's working directory.
+  (setq org-agent-working-directory-function
+        #'org-agent-default-working-directory))
+
 (use-package gptel-agent
   :config (gptel-agent-update))
 
@@ -430,7 +492,7 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
 
 (use-package pass
   :bind
-  (("C-c a k" . pass)
+  (("C-c P" . pass)
    :map pass-mode-map
    ("q" . fc/pass-easy-quit))
   :config

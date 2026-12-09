@@ -119,6 +119,7 @@
    "direnv"
    "emacs-dwim-shell-command"
    "emacs-gptel"
+   emacs-org-agent
    "emacs-gptel-agent"
    "emacs-ob-gptel"
    "emacs-gptel-prompts"

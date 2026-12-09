@@ -28,7 +28,7 @@
   (org-log-into-drawer t)
   (org-tags-column 0)
   (org-todo-keywords
-   '((sequence "WISH(w)" "TODO(t)" "HOLD(h@/!)" "|" "DONE(d!)" "CNCL(c@)")))
+   '((sequence "WISH(w)" "TODO(t)" "HOLD(h@/!)" "|" "DONE(d!)" "CNCL(c@)" "AIDO")))
   (org-agenda-window-setup 'only-window)
   (org-directory (file-truename "~/Windows/org/agenda/"))
   (org-default-notes-file (concat org-directory "task.org"))
