@@ -286,7 +286,7 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   (gptel-mode . (lambda ()
                   (setq-local gptel-cache t)))
   :bind
-  (("C-c a p" . gptel)
+  (("C-c a g" . gptel)
    ("C-c <return>" . gptel-send)
    ("C-c C-<return>" . gptel-menu))
   
@@ -347,26 +347,43 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   ;; (setq gptel-backend (gptel-get-backend "SenseNova"))
   ;; (setq gptel-model 'sensenova-6.8-flash-lite)
   )
-
 (use-package org-agent
-  ;; :load-path "/home/zfc/pore/org-agent"
+  :commands (org-agent-run org-agent-run-at-point org-agent-abort org-agent-log)
+  :load-path "/home/zfc/pore/org-agent"
   :bind (("C-c a r" . org-agent-run)
+         ("C-c a p" . org-agent-run-at-point)
          ("C-c a k" . org-agent-abort)
          ("C-c a l" . org-agent-log))
 
   :custom
+  ;; Function of no arguments returning the Org files to scan.
+  ;; #'org-agenda-files is the default; narrow it with e.g.
+  ;; (lambda () (list "/home/me/notes/inbox.org"))
   (org-agent-files-function #'org-agenda-files)
 
+  ;; TODO state marking entries to process.  Must be a valid state in the
+  ;; scanned files, declared via #+TODO: or org-todo-keywords.
   (org-agent-todo-keyword "WISH")
 
+  ;; TODO state set on entries handled automatically.  nil = leave untouched.
   (org-agent-done-keyword "AIDO")
 
+  ;; Agent to use.  nil follows agent-shell-preferred-agent-config; also accepts
+  ;; an identifier symbol such as 'claude-code, a full config alist, or a
+  ;; function returning one.
   (org-agent-agent-config nil)
 
-  ;; Tool permission policy for the background shell.  nil asks for every tool
-  ;; call.  #'agent-shell-permission-allow-always runs unattended, letting the
-  ;; agent read and write your files.
+  ;; Tool permission policy for execution turns.  nil asks for every tool
+  ;; call: the prompt blocks the turn, so org-agent pops the shell buffer to
+  ;; let you answer it.  #'agent-shell-permission-allow-always runs
+  ;; unattended, letting the agent read and write your files.
   (org-agent-permission-function nil)
+
+  ;; Tool permission policy for planning and chat turns.  The default denies
+  ;; every tool call, so a plan or a refinement is written from the entry in
+  ;; the prompt alone; otherwise the agent reads the Org file and drags other
+  ;; entries into the conversation.  nil uses org-agent-permission-function.
+  (org-agent-plan-permission-function #'org-agent-deny-tools)
 
   ;; Called with a change plist; must return 'apply, 'apply-sections, 'skip or
   ;; 'quit.  Anything else counts as 'skip, so a broken confirm function can
@@ -386,11 +403,30 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   ;; later runs.  nil disables both.  Org tags cannot contain hyphens.
   (org-agent-processed-tag "agent_done")
 
-  ;; Org drawer holding suggestions and results.  nil disables write-back.
+  ;; Org drawer holding the generated content.  nil disables write-back.
   (org-agent-result-drawer "ORG_AGENT")
+
+  ;; Called with the Org buffer after an approved write.  nil leaves the
+  ;; buffer modified and unsaved; #'save-buffer writes it to disk at once.
+  (org-agent-save-function nil)
 
   ;; Called with a message string when a run finishes.  nil stays quiet.
   (org-agent-notify-function #'message)
+
+  ;; Log every agent-shell event and turn state change to *org-agent*.
+  ;; Turn this on when a run seems stuck to see what it is waiting for.
+  (org-agent-debug nil)
+
+  ;; Seconds after sending before checking the agent kept the prompt.
+  ;; agent-shell reports no failure for a rejected prompt, so this turns
+  ;; a silent hang into a failed turn.  nil disables the check.
+  (org-agent-response-check-delay 3)
+
+  ;; Start a fresh agent shell for every refinement turn.  Some agents
+  ;; drop a follow-up prompt on an existing session silently; the refine
+  ;; prompt carries the task, content and history, so this only costs
+  ;; start-up time.  nil keeps refining on the same session.
+  (org-agent-chat-fresh-shell t)
 
   ;; Name of the progress buffer.
   (org-agent-log-buffer-name "*org-agent*")
@@ -398,17 +434,45 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   ;; Name of the buffer showing a change before it is written.
   (org-agent-preview-buffer-name "*org-agent preview*")
 
+  ;; Name of the buffer showing the chat used to refine generated content.
+  (org-agent-chat-buffer-name "*org-agent chat*")
+
+  ;; Name of the buffer listing entries to choose from.
+  (org-agent-select-buffer-name "*org-agent select*")
+
+  ;; Working directory for the agent shell.  nil uses the directory of the
+  ;; first file returned by org-agent-files-function (agenda files by default);
+  ;; set a path to always use that directory instead.
+  (org-agent-working-directory nil)
+
   :config
   ;; Functions cannot be set through :custom.
+  ;; Entry selection is a prefix, not a setting: `C-u org-agent-run' opens
+  ;; the marking buffer; `C-u C-u org-agent-run' picks an agent first.
+
   ;; org-agent-skip-function takes the entry data alist (:marker :title :todo
   ;; :level :path :properties :body :tags :file) and returns non-nil to skip.
   (setq org-agent-skip-function
         (lambda (entry)
           (member "noagent" (map-elt entry :tags))))
 
-  ;; Function returning the agent's working directory.
+  ;; Advanced: function returning the agent's working directory.  Ignored when
+  ;; org-agent-working-directory is non-nil.
   (setq org-agent-working-directory-function
-        #'org-agent-default-working-directory))
+        #'org-agent-default-working-directory)
+
+  ;; org-agent-assessment-prompt and org-agent-execution-prompt accept the
+  ;; placeholders %title% %body% %properties% %file% %path% %suggestion%.
+  ;; org-agent-refine-prompt is used by the `c` chat option and additionally
+  ;; accepts %current% (the current generated text), %history% (earlier
+  ;; exchanges) and %feedback% (the user's message).  The accepted final
+  ;; reply becomes the drawer content you review again before deciding to
+  ;; write.
+  ;; The prompts ask for a plan and then for the implementation; there is no
+  ;; "simple or not" verdict to keep when editing them.
+  ;; (setq org-todo-keywords
+  ;;       '((sequence "WISH" "TODO" "|" "AIDO" "DONE" "CANCELED")))
+  )
 
 (use-package gptel-agent
   :config (gptel-agent-update))
@@ -461,7 +525,8 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   :bind
   ("C-c a s" . agent-shell)
   :custom
-  (agent-shell-preferred-agent-config '(preselect . opencode))
+  ;; (agent-shell-preferred-agent-config '(preselect . opencode))
+  (agent-shell-preferred-agent-config '(preselect . codebuddy))
   (agent-shell-qoder-acp-command '("qoderclicn" "--acp"))
 
   ;; BUG https://github.com/niri-wm/niri/issues/2664
