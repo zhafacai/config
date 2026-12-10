@@ -96,7 +96,7 @@
                   "0 13 * * *"
                   #~(#$(file-append bash "/bin/bash")
                      "-lc"
-                     "cd \"$HOME/config\" && blue udg && blue ude")
+                     "cd \"$HOME/config\" && eval \"$(direnv export bash)\" && blue udg && blue ude")
                   #:documentation "Update ~/config every day at 13:00."))))))))
 
 zfc-emacs-home

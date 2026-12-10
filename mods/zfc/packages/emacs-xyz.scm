@@ -316,7 +316,7 @@
 (define-public emacs-org-agent
   (package
    (name "emacs-org-agent")
-   (version "0.2.0")
+   (version "0.2.1")
    (source
     (origin
      (method git-fetch)
@@ -325,7 +325,7 @@
            (commit (string-append "v" version))))
      (file-name (git-file-name name version))
      (sha256
-      (base32 "1n2s2637flkg0xabiz16yzwm22qw29msqhchlj425vr62my2a4hs"))))
+      (base32 "1jr05l0r6lws2131y6bzx79rgaiai3jy4s1cbqw7hd2sgsiy0r1k"))))
    (build-system emacs-build-system)
    (propagated-inputs (list emacs-agent-shell))
    (home-page "https://github.com/zhafacai/org-agent")
