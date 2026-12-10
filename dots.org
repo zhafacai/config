@@ -3883,7 +3883,7 @@ notmuch tag +ai -- 'from:openai.com or from:openrouter.ai or from:nvidia.com or 
              (file (local-file "../../../secrets/elfeed.org"))
              (permissions #o400))))))
 #+end_src
-**** The =base.scm= section about timer
+**** The =emacs.scm= section about timer
 ~emacs-use~
 #+begin_src scheme :noweb-ref emacs-use
 #:use-module (gnu home services shepherd)
