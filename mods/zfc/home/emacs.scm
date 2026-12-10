@@ -93,10 +93,10 @@
                 (list
                  (shepherd-timer
                   '(config-update)
-                  "0 13 * * *"
+                  "5 12 * * *"
                   #~(#$(file-append bash "/bin/bash")
                      "-lc"
                      "cd \"$HOME/config\" && eval \"$(direnv export bash)\" && blue udg && blue ude")
-                  #:documentation "Update ~/config every day at 13:00."))))))))
+                  #:documentation "Update ~/config every day at 12:05."))))))))
 
 zfc-emacs-home
