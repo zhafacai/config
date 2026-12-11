@@ -32,9 +32,10 @@
                            home-files-service-type
                            `((".config/emacs/templates"
                               ,(local-file "../../../files/plain/emacs-templates"))))
-           (simple-service 'base-env-vars-service
-                           home-environment-variables-service-type
-                           `(("EDITOR" . "emacsclient")))
+           (simple-service
+            'base-env-vars-service
+            home-environment-variables-service-type
+            `(("EDITOR" . "emacsclient")))
            (service home-fish-service-type
                     (home-fish-configuration
                       (config
