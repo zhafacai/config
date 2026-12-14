@@ -153,6 +153,8 @@
    "starship"
    "zoxide"
    "fzf"
+   ;; I need GUIX_GTK3_IM_MODULE_FILE in wsl2
+   "fcitx5"
    ))
 
 ;; Everything Emacs needs to be usable: the interpreter, its elisp packages,

@@ -97,15 +97,6 @@
                   #~(#$(file-append bash "/bin/bash")
                      "-lc"
                      "cd \"$HOME/config\" && eval \"$(direnv export bash)\" && blue udg && blue ude")
-                  #:documentation "Update ~/config every day at 12:05.")))
-             ;;Fixed by ChatGPT
-             (simple-service
-              'gtk-im-environment
-              home-environment-variables-service-type
-              `(("GUIX_GTK3_IM_MODULE_FILE"
-                 . ,(string-append
-                     (getenv "HOME")
-                     "/.guix-home/profile/lib/gtk-3.0/3.0.0/immodules-gtk3.cache"))
-                ("GTK_IM_MODULE" . "wayland"))))))))
+                  #:documentation "Update ~/config every day at 12:05."))))))))
 
 zfc-emacs-home

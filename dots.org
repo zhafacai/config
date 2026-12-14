@@ -3658,6 +3658,8 @@ other home environments.
 (define-public %zfc-emacs-deps
   (list
    <<emacs-packages>>
+   ;; I need GUIX_GTK3_IM_MODULE_FILE in wsl2
+   "fcitx5"
    ))
 
 ;; Everything Emacs needs to be usable: the interpreter, its elisp packages,
@@ -3902,19 +3904,6 @@ notmuch tag +ai -- 'from:openai.com or from:openrouter.ai or from:nvidia.com or 
         "-lc"
         "cd \"$HOME/config\" && eval \"$(direnv export bash)\" && blue udg && blue ude")
      #:documentation "Update ~/config every day at 12:05.")))
-#+end_src
-**** The =emacs.scm= section about env
-enable ime in wsl2
-#+begin_src scheme :noweb-ref emacs-services
-;;Fixed by ChatGPT
-(simple-service
- 'gtk-im-environment
- home-environment-variables-service-type
- `(("GUIX_GTK3_IM_MODULE_FILE"
-    . ,(string-append
-        (getenv "HOME")
-        "/.guix-home/profile/lib/gtk-3.0/3.0.0/immodules-gtk3.cache"))
-   ("GTK_IM_MODULE" . "wayland")))
 #+end_src
 ** The inbox =channels.scm=
 #+begin_src scheme :tangle channels.scm :noweb yes
