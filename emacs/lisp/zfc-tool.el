@@ -349,129 +349,70 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   )
 (use-package org-agent
   :load-path "/home/zfc/pore/org-agent"
-  :bind (("C-c a r" . org-agent-run)
+  :bind (("C-c a m" . org-agent-menu)
+         ("C-c a o" . org-agent-run)
          ("C-c a p" . org-agent-run-at-point)
+         ("C-c a v" . org-agent-review)
          ("C-c a k" . org-agent-abort)
          ("C-c a l" . org-agent-log))
 
   :custom
   ;; Function of no arguments returning the Org files to scan.
-  ;; #'org-agenda-files is the default; narrow it with e.g.
-  ;; (lambda () (list "/home/me/notes/inbox.org"))
   (org-agent-files-function #'org-agenda-files)
 
-  ;; TODO state marking entries to process.  Must be a valid state in the
-  ;; scanned files, declared via #+TODO: or org-todo-keywords.
+  ;; TODO state marking entries to process when org-agent-match is nil.
   (org-agent-todo-keyword "WISH")
+
+  ;; Optional Org match query passed to `org-map-entries', e.g.:
+  ;; "+TODO=\"WISH\"+PRIORITY=\"A\"-noagent"
+  (org-agent-match nil)
 
   ;; TODO state set on entries handled automatically.  nil = leave untouched.
   (org-agent-done-keyword "AIDO")
 
-  ;; Agent to use.  nil follows agent-shell-preferred-agent-config; also accepts
-  ;; an identifier symbol such as 'claude-code, a full config alist, or a
-  ;; function returning one.
+  ;; Agent to use.  nil follows agent-shell-preferred-agent-config.
   (org-agent-agent-config nil)
 
-  ;; Tool permission policy for execution turns.  nil asks for every tool
-  ;; call: the prompt blocks the turn, so org-agent pops the shell buffer to
-  ;; let you answer it.  #'agent-shell-permission-allow-always runs
-  ;; unattended, letting the agent read and write your files.
+  ;; Tool permission policy for execution turns.  nil falls through to
+  ;; agent-shell's interactive prompt (buffer shown via display-buffer).
   (org-agent-permission-function nil)
 
-  ;; Tool permission policy for planning and chat turns.  The default denies
-  ;; every tool call, so a plan or a refinement is written from the entry in
-  ;; the prompt alone; otherwise the agent reads the Org file and drags other
-  ;; entries into the conversation.  nil uses org-agent-permission-function.
+  ;; Tool permission policy for planning and chat turns.
   (org-agent-plan-permission-function #'org-agent-deny-tools)
 
-  ;; Called with a change plist; must return 'apply, 'apply-sections, 'skip or
-  ;; 'quit.  Anything else counts as 'skip, so a broken confirm function can
-  ;; never cause a write.
-  (org-agent-write-confirm-function #'org-agent-confirm-write-default)
-
-  ;; Same contract, for the separate "may the agent act" decision.
-  (org-agent-execute-confirm-function #'org-agent-confirm-execute-default)
+  ;; Display, focus, fullscreen, and mode-line options for the review buffer.
+  (org-agent-pop-review t)
+  (org-agent-focus-review t)
+  (org-agent-review-fullscreen t)
+  (org-agent-show-mode-line t)
 
   ;; Seconds to wait for one agent turn, applied per turn.
   (org-agent-timeout 600)
 
-  ;; non-nil shows the background shell buffer instead of hiding it.
-  (org-agent-display-shell nil)
-
-  ;; Tag added to entries handled automatically; tagged entries are skipped on
-  ;; later runs.  nil disables both.  Org tags cannot contain hyphens.
+  ;; Tag added to entries handled automatically; nil disables both.
   (org-agent-processed-tag "agent_done")
 
   ;; Org drawer holding the generated content.  nil disables write-back.
   (org-agent-result-drawer "ORG_AGENT")
 
-  ;; Called with the Org buffer after an approved write.  nil leaves the
-  ;; buffer modified and unsaved; #'save-buffer writes it to disk at once.
+  ;; Called with the Org buffer after an approved write.  nil leaves unsaved.
   (org-agent-save-function nil)
 
   ;; Called with a message string when a run finishes.  nil stays quiet.
   (org-agent-notify-function #'message)
 
-  ;; Log every agent-shell event and turn state change to *org-agent*.
-  ;; Turn this on when a run seems stuck to see what it is waiting for.
+  ;; Write debug events to *org-agent* without echoing to minibuffer.
   (org-agent-debug nil)
 
   ;; Seconds after sending before checking the agent kept the prompt.
-  ;; agent-shell reports no failure for a rejected prompt, so this turns
-  ;; a silent hang into a failed turn.  nil disables the check.
   (org-agent-response-check-delay 3)
 
-  ;; Start a fresh agent shell for every refinement turn.  Some agents
-  ;; drop a follow-up prompt on an existing session silently; the refine
-  ;; prompt carries the task, content and history, so this only costs
-  ;; start-up time.  nil keeps refining on the same session.
+  ;; Start a fresh agent shell for every refinement turn.
   (org-agent-chat-fresh-shell t)
 
-  ;; Name of the progress buffer.
-  (org-agent-log-buffer-name "*org-agent*")
-
-  ;; Name of the buffer showing a change before it is written.
-  (org-agent-preview-buffer-name "*org-agent preview*")
-
-  ;; Name of the buffer showing the chat used to refine generated content.
-  (org-agent-chat-buffer-name "*org-agent chat*")
-
-  ;; Name of the buffer listing entries to choose from.
-  (org-agent-select-buffer-name "*org-agent select*")
-
-  ;; Working directory for the agent shell.  nil uses the directory of the
-  ;; first file returned by org-agent-files-function (agenda files by default);
-  ;; set a path to always use that directory instead.
-  (org-agent-working-directory nil)
-
-  :config
-  ;; Functions cannot be set through :custom.
-  ;; Entry selection is a prefix, not a setting: `C-u org-agent-run' opens
-  ;; the marking buffer; `C-u C-u org-agent-run' picks an agent first.
-
-  ;; org-agent-skip-function takes the entry data alist (:marker :title :todo
-  ;; :level :path :properties :body :tags :file) and returns non-nil to skip.
-  (setq org-agent-skip-function
-        (lambda (entry)
-          (member "noagent" (map-elt entry :tags))))
-
-  ;; Advanced: function returning the agent's working directory.  Ignored when
-  ;; org-agent-working-directory is non-nil.
-  (setq org-agent-working-directory-function
-        #'org-agent-default-working-directory)
-
-  ;; org-agent-assessment-prompt and org-agent-execution-prompt accept the
-  ;; placeholders %title% %body% %properties% %file% %path% %suggestion%.
-  ;; org-agent-refine-prompt is used by the `c` chat option and additionally
-  ;; accepts %current% (the current generated text), %history% (earlier
-  ;; exchanges) and %feedback% (the user's message).  The accepted final
-  ;; reply becomes the drawer content you review again before deciding to
-  ;; write.
-  ;; The prompts ask for a plan and then for the implementation; there is no
-  ;; "simple or not" verdict to keep when editing them.
-  ;; (setq org-todo-keywords
-  ;;       '((sequence "WISH" "TODO" "|" "AIDO" "DONE" "CANCELED")))
-  )
+  ;; Working directory for the agent shell.  When nil, per-entry :AGENT_DIR:
+  ;; or :DIR: properties are honored automatically even in multi-entry runs.
+  (org-agent-working-directory nil))
 
 (use-package gptel-agent
   :config (gptel-agent-update))
