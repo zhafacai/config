@@ -31,7 +31,7 @@
            (simple-service 'tempel-templates-service
                            home-files-service-type
                            `((".config/emacs/templates"
-                              ,(local-file "../../../files/plain/emacs-templates"))))
+                              ,(local-file (config-files-path "plain/emacs-templates")))))
            (simple-service
             'base-env-vars-service
             home-environment-variables-service-type
@@ -52,7 +52,7 @@
            
            (simple-service 'cargo-config
              	            home-files-service-type
-                           `(( ".cargo/config.toml" ,(local-file "../../../files/plain/cargo.toml"))))
+                           `(( ".cargo/config.toml" ,(local-file (config-files-path "plain/cargo.toml")))))
            )))
 
 (define home-dev

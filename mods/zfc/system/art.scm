@@ -16,6 +16,7 @@
   #:use-module (nongnu packages linux)
   #:use-module (nongnu system linux-initrd)
   #:use-module (rosenthal utils file)
+  #:use-module (zfc config common)
   #:use-module (zfc home base)
   #:use-module (zfc home dev))
 
@@ -158,8 +159,8 @@
   									 config => (guix-configuration
   									            (inherit config)
   									            (authorized-keys
-  									             (append (list (local-file "../../../files/system/signing-key.pub")
-  									                           (local-file "../../../files/system/guix-moe.pub"))
+  									             (append (list (local-file (config-files-path "system/signing-key.pub"))
+  									                           (local-file (config-files-path "system/guix-moe.pub")))
   									                     %default-authorized-guix-keys))
   									            (substitute-urls '("https://mirror.sjtu.edu.cn/guix/"
   																   "https://cache-cdn.guix.moe"

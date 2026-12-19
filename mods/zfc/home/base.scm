@@ -15,6 +15,7 @@
   #:use-module (gnu home)
   #:use-module (gnu home services)
   #:use-module (guix gexp)
+  #:use-module (zfc config common)
   #:export (home-base-packages home-base-services))
 
 (define home-base-packages
@@ -86,7 +87,7 @@
     (service home-files-service-type
              `(
                (".local/share/fcitx5/rime/default.custom.yaml"
-                ,(local-file "../../../files/plain/default.custom.yaml"))
+                ,(local-file (config-files-path "plain/default.custom.yaml")))
                ))
     (service home-dbus-service-type)
     (service home-graphical-session-service-type
@@ -111,9 +112,9 @@
     		   (aliases '(("em" . "emacsclient")
     					  ("e" . "nvim")))
     		   (environment-variables '())
-    		   (bashrc (list (local-file "../../../files/plain/.bashrc" "bashrc")))
+    		   (bashrc (list (local-file (config-files-path "plain/.bashrc") "bashrc")))
     		   (bash-profile (list (local-file
-    								"../../../files/plain/.bash_profile"
+    								(config-files-path "plain/.bash_profile")
     								"bash_profile")))))
     (service home-theme-service-type
              (home-theme-configuration

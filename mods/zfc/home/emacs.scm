@@ -10,19 +10,20 @@
   #:use-module (sops secrets)
   #:use-module (sops home services sops)
   #:use-module (gnu home services shepherd)
+  #:use-module (zfc config common)
   #:use-module (zfc home packages emacs)
   #:export (%zfc-emacs-config-files zfc-emacs-home))
 
 (define %zfc-emacs-config-files
   (service home-files-service-type
            `((".config/emacs/init.el"
-              ,(local-file "../../../emacs/init.el"))
+              ,(local-file (root-files-path "emacs/init.el")))
              (".config/emacs/early-init.el"
-              ,(local-file "../../../emacs/early-init.el"))
+              ,(local-file (root-files-path "emacs/early-init.el")))
              (".config/emacs/lisp"
-              ,(local-file "../../../emacs/lisp" #:recursive? #t))
+              ,(local-file (root-files-path "emacs/lisp") #:recursive? #t))
              (".config/emacs/templates"
-              ,(local-file "../../../files/plain/emacs-templates")))))
+              ,(local-file (config-files-path "plain/emacs-templates"))))))
 
 (define zfc-emacs-home
   (home-environment
@@ -38,16 +39,16 @@
              (simple-service 'git-gpg-config
                              home-files-service-type
                              (list `(".gitconfig"
-                                     ,(local-file "../../../files/plain/gitconfig"))))
+                                     ,(local-file (config-files-path "plain/gitconfig")))))
              (simple-service 'jj-gpg-config
                              home-files-service-type
                              (list `(".config/jj/config.toml"
-                                     ,(local-file "../../../files/plain/jj.toml"))))
+                                     ,(local-file (config-files-path "plain/jj.toml")))))
              (simple-service 'mbsync-config-service
                              home-files-service-type
                              (list
                               `(".mbsyncrc"
-                                ,(local-file "../../../files/plain/mbsyncrc"))))
+                                ,(local-file (config-files-path "plain/mbsyncrc")))))
              (simple-service 'mbsync-gmail-timer-service
                              home-shepherd-service-type
                              (list
@@ -61,7 +62,7 @@
                                      "export NOTMUCH_DATABASE=\"${NOTMUCH_DATABASE:-$HOME/Documents/Mail}\"\n"
                                      (file-append isync "/bin/mbsync") " gmail\n"
                                      (file-append notmuch "/bin/notmuch") " new\n"
-                                     (file-append bash "/bin/bash") " " (local-file "../../../files/plain/notmuch-tag-new") "\n"))
+                                     (file-append bash "/bin/bash") " " (local-file (config-files-path "plain/notmuch-tag-new")) "\n"))
                                #:documentation "Synchronize Gmail via mbsync, index it with notmuch and apply the tagging rules, daily at noon.")))
              (simple-service 'notmuch-config-service
                              home-files-service-type
