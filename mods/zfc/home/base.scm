@@ -61,7 +61,6 @@
      "unzip"
      "btop"
      "sops"
-     "yt-dlp"
      "gcc-toolchain"
      "git"
      "jujutsu"

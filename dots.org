@@ -474,7 +474,7 @@ $SHELL has to be POSIX one
 (setq shell-file-name (executable-find "bash"))
 
 ;; But use your normal shell in terminal emulators
-(setq-default explicit-shell-file-name (executable-find "fish"))
+(setq-default explicit-shell-file-name (or (executable-find "fish") shell-file-name))
 #+end_src
 
 #+begin_src emacs-lisp
@@ -2545,7 +2545,7 @@ gptel
   ;; (setq gptel-model 'sensenova-6.8-flash-lite)
   )
 (use-package org-agent
-  :load-path "/home/zfc/pore/org-agent"
+  ;; :load-path "/home/zfc/pore/org-agent"
   :bind (("C-c a m" . org-agent-menu)
          ("C-c a o" . org-agent-run)
          ("C-c a p" . org-agent-run-at-point)
@@ -3080,7 +3080,6 @@ email
                    (specifications->packages
                     (list
                      "gcr@3"
-                     "neovim"
                      "niri"
                      "xdg-desktop-portal-gnome"
                      "xdg-desktop-portal-gtk"
@@ -3340,7 +3339,6 @@ here is =sops= secrets config for my dae config.
 "unzip"
 "btop"
 "sops"
-"yt-dlp"
 "gcc-toolchain"
 "git"
 "jujutsu"

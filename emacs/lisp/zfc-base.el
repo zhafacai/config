@@ -143,7 +143,7 @@
 (setq shell-file-name (executable-find "bash"))
 
 ;; But use your normal shell in terminal emulators
-(setq-default explicit-shell-file-name (executable-find "fish"))
+(setq-default explicit-shell-file-name (or (executable-find "fish") shell-file-name))
 
 (use-package wgrep)
 

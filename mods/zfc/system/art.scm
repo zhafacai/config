@@ -103,7 +103,6 @@
                    (specifications->packages
                     (list
                      "gcr@3"
-                     "neovim"
                      "niri"
                      "xdg-desktop-portal-gnome"
                      "xdg-desktop-portal-gtk"

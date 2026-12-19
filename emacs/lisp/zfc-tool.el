@@ -350,7 +350,7 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   ;; (setq gptel-model 'sensenova-6.8-flash-lite)
   )
 (use-package org-agent
-  :load-path "/home/zfc/pore/org-agent"
+  ;; :load-path "/home/zfc/pore/org-agent"
   :bind (("C-c a m" . org-agent-menu)
          ("C-c a o" . org-agent-run)
          ("C-c a p" . org-agent-run-at-point)
