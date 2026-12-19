@@ -477,13 +477,6 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   (setq agent-shell-permission-responder-function
         #'agent-shell-permission-allow-always))
 
-(use-package agent-shell-dashboard
-  :bind
-  ("C-c a d" . agent-shell-dashboard)
-  :custom
-  ;; (initial-buffer-choice #'agent-shell-dashboard)
-  (agent-shell-dashboard-excerpt-function #'agent-shell-dashboard-excerpt-tail))
-
 ;; (setq epg-pinentry-mode 'loopback) 
 (setq epa-file-encrypt-to '("zhafacai@gmail.com"))
 

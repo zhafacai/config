@@ -127,8 +127,7 @@
    emacs-gptel-preset-collection
    emacs-gptel-inline
    emacs-gptel-annotate
-   "emacs-agent-shell"
-   emacs-agent-shell-dashboard
+   emacs-agent-shell/zfc
    "emacs-pass"
    "password-store"
    "pass-otp"

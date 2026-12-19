@@ -2715,20 +2715,7 @@ agent-shell
         #'agent-shell-permission-allow-always))
 #+end_src
 #+begin_src scheme :noweb-ref emacs-packages
-"emacs-agent-shell"
-#+end_src
-
-#+begin_src emacs-lisp
-(use-package agent-shell-dashboard
-  :bind
-  ("C-c a d" . agent-shell-dashboard)
-  :custom
-  ;; (initial-buffer-choice #'agent-shell-dashboard)
-  (agent-shell-dashboard-excerpt-function #'agent-shell-dashboard-excerpt-tail))
-#+end_src
-~emacs-packages~
-#+begin_src scheme :noweb-ref emacs-packages
-emacs-agent-shell-dashboard
+emacs-agent-shell/zfc
 #+end_src
 *** The =zfc-tool.el= section about email
 epa
