@@ -195,6 +195,8 @@
   :mode ("\\.yaml\\'" . yaml-mode))
 
 (use-package blue
+  :bind
+  ("C-c b" . blue-run-command)
   :init
   ;; Enable custom filters to handle different escape sequences in compilation
   ;; and comint buffers.
@@ -448,8 +450,9 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
    :map embark-identifier-map
    ("?" . gptel-quick))
   :config
-  (setq gptel-quick-system-message (lambda (count)
-								     (format "Explain in %d words or fewer in Chinese." count))))
+  (setq gptel-quick-system-message
+        (lambda (count)
+		  (format "Explain in %d words or fewer in Chinese." count))))
 
 (use-package gptel-preset-collection
   :after gptel)

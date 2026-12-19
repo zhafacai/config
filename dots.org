@@ -2363,6 +2363,8 @@ sops
  Blue
 #+begin_src emacs-lisp
 (use-package blue
+  :bind
+  ("C-c b" . blue-run-command)
   :init
   ;; Enable custom filters to handle different escape sequences in compilation
   ;; and comint buffers.
@@ -2665,8 +2667,9 @@ emacs-org-agent
    :map embark-identifier-map
    ("?" . gptel-quick))
   :config
-  (setq gptel-quick-system-message (lambda (count)
-								     (format "Explain in %d words or fewer in Chinese." count))))
+  (setq gptel-quick-system-message
+        (lambda (count)
+		  (format "Explain in %d words or fewer in Chinese." count))))
 #+end_src
 #+begin_src scheme :noweb-ref emacs-packages
 "emacs-gptel-quick"
