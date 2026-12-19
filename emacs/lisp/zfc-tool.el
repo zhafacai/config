@@ -439,10 +439,9 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   )
 
 (use-package gptel-quick
-  :after embark
   :custom
-  (gptel-quick-backend (gptel-get-backend "Groq"))
-  (gptel-quick-model 'openai/gpt-oss-120b)
+  (gptel-quick-backend (gptel-get-backend "Nim"))
+  (gptel-quick-model 'nvidia/nemotron-3-ultra-550b-a55b)
   :bind
   (("C-c a q" . gptel-quick)
    :map embark-region-map
