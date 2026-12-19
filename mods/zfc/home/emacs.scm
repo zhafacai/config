@@ -88,15 +88,27 @@
                           (file (local-file "../../../secrets/elfeed.org"))
                           (permissions #o400))))))
              (simple-service
-                'config-update-timer
-                home-shepherd-service-type
-                (list
-                 (shepherd-timer
-                  '(config-update)
-                  "5 12 * * *"
-                  #~(#$(file-append bash "/bin/bash")
+              'config-update-timer
+              home-shepherd-service-type
+              (list
+               (shepherd-timer
+                '(update-config)
+                "5 12 * * *"
+                #~(#$(file-append bash "/bin/bash")
                      "-lc"
                      "cd \"$HOME/config\" && eval \"$(direnv export bash)\" && blue udg && blue ude")
-                  #:documentation "Update ~/config every day at 12:05."))))))))
+                #:documentation "Update ~/config every day at 12:05.")))
+             
+             (simple-service
+              'config-update-system
+              home-shepherd-service-type
+              (list
+               (shepherd-timer
+                '(update-system)
+                "5 12 * * *"
+                #~(#$(file-append bash "/bin/bash")
+                     "-lc"
+                     "sudo pacman -Syu --noconfirm")
+                #:documentation "Update system every day at 12:05."))))))))
 
 zfc-emacs-home

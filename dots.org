@@ -3836,16 +3836,28 @@ notmuch tag +ai -- 'from:openai.com or from:openrouter.ai or from:nvidia.com or 
 ~emacs-services~
 #+begin_src scheme :noweb-ref emacs-services
 (simple-service
-   'config-update-timer
-   home-shepherd-service-type
-   (list
-    (shepherd-timer
-     '(config-update)
-     "5 12 * * *"
-     #~(#$(file-append bash "/bin/bash")
+ 'config-update-timer
+ home-shepherd-service-type
+ (list
+  (shepherd-timer
+   '(update-config)
+   "5 12 * * *"
+   #~(#$(file-append bash "/bin/bash")
         "-lc"
         "cd \"$HOME/config\" && eval \"$(direnv export bash)\" && blue udg && blue ude")
-     #:documentation "Update ~/config every day at 12:05.")))
+   #:documentation "Update ~/config every day at 12:05.")))
+
+(simple-service
+ 'config-update-system
+ home-shepherd-service-type
+ (list
+  (shepherd-timer
+   '(update-system)
+   "5 12 * * *"
+   #~(#$(file-append bash "/bin/bash")
+        "-lc"
+        "sudo pacman -Syu --noconfirm")
+   #:documentation "Update system every day at 12:05.")))
 #+end_src
 ** The inbox =channels.scm=
 #+begin_src scheme :tangle channels.scm :noweb yes
