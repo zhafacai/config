@@ -2146,7 +2146,8 @@ elfeed
 #+begin_src emacs-lisp
 (use-package elfeed-org
   :config
-  (setq rmh-elfeed-org-files '("/run/user/1000/secrets/elfeed.org"))
+  (setq rmh-elfeed-org-files
+        (list (expand-file-name "secrets/elfeed.org" (getenv "XDG_RUNTIME_DIR"))))
   (elfeed-org))
 #+end_src
 #+begin_src scheme :noweb-ref emacs-packages
@@ -2703,6 +2704,7 @@ agent-shell
 (use-package agent-shell
   :bind
   ("C-c a s" . agent-shell)
+  ("C-c a d" . agent-shell-list-buffers)
   :custom
   ;; (agent-shell-preferred-agent-config '(preselect . opencode))
   (agent-shell-preferred-agent-config '(preselect . codebuddy))
@@ -3215,7 +3217,7 @@ here is =sops= secrets config for my dae config.
                      %default-authorized-guix-keys))
             (substitute-urls '("https://mirror.sjtu.edu.cn/guix/"
 							   "https://cache-cdn.guix.moe"
-                               ;; "https://substitutes.nonguix.org"
+                               "https://substitutes.nonguix.org"
                                "https://ci.guix.gnu.org"))))
 #+end_src
 *** COMMENT The =art.scm= section about dae.
@@ -3620,7 +3622,7 @@ secrets).  The machine-bound pieces that stay out are the input method and
 the shell configs.  The main machine keeps its hand-made =~/.config/emacs=
 symlinks so that tangling takes effect immediately; this environment
 deliberately ships the config from the store instead, which is what makes
-it portable.  Deploy with ~blue run upe~.
+it portable.  Deploy with ~blue upe~.
 #+begin_src scheme :tangle mods/zfc/home/emacs.scm :noweb yes
 (define-module (zfc home emacs)
   #:use-module (gnu services)
@@ -3813,9 +3815,11 @@ notmuch tag +ai -- 'from:openai.com or from:openrouter.ai or from:nvidia.com or 
            (list
             (sops-secret
              (key '("data"))
-             (path "/run/user/1000/secrets/elfeed.org")
+             (path (in-vicinity (or (getenv "XDG_RUNTIME_DIR")
+                                    (string-append "/run/user/" (number->string (getuid))))
+                                "secrets/elfeed.org"))
              (output-type "binary")
-             (file (local-file "../../../secrets/elfeed.org"))
+             (file (local-file (root-files-path "secrets/elfeed.org")))
              (permissions #o400))))))
 #+end_src
 **** The =emacs.scm= section about timer

@@ -128,6 +128,7 @@
   (list
    edit-sops-command
    build-packages-command
+   install-system-command
    update-nix-command
    update-guix-command
    upgrade-nix-command

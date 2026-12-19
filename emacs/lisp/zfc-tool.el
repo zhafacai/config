@@ -73,7 +73,8 @@
 
 (use-package elfeed-org
   :config
-  (setq rmh-elfeed-org-files '("/run/user/1000/secrets/elfeed.org"))
+  (setq rmh-elfeed-org-files
+        (list (expand-file-name "secrets/elfeed.org" (getenv "XDG_RUNTIME_DIR"))))
   (elfeed-org))
 
 (use-package elfeed-tube
@@ -466,6 +467,7 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
 (use-package agent-shell
   :bind
   ("C-c a s" . agent-shell)
+  ("C-c a d" . agent-shell-list-buffers)
   :custom
   ;; (agent-shell-preferred-agent-config '(preselect . opencode))
   (agent-shell-preferred-agent-config '(preselect . codebuddy))

@@ -84,9 +84,11 @@
                         (list
                          (sops-secret
                           (key '("data"))
-                          (path "/run/user/1000/secrets/elfeed.org")
+                          (path (in-vicinity (or (getenv "XDG_RUNTIME_DIR")
+                                                 (string-append "/run/user/" (number->string (getuid))))
+                                             "secrets/elfeed.org"))
                           (output-type "binary")
-                          (file (local-file "../../../secrets/elfeed.org"))
+                          (file (local-file (root-files-path "secrets/elfeed.org")))
                           (permissions #o400))))))
              (simple-service
               'config-update-timer
