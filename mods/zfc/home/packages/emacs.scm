@@ -25,7 +25,7 @@
    "emacs-nyan-mode"
    "emacs-lin"
    "emacs-repeat-help"
-   emacs-ibuffer-project
+   "emacs-ibuffer-vc"
    "emacs-gcmh"
    "emacs-wgrep"
    "emacs-project-x"

@@ -123,14 +123,8 @@
   :bind
   ("C-x C-b" . ibuffer))
 
-(use-package ibuffer-project
-  :after (ibuffer project)
-  :hook ((ibuffer ibuffer-mode) . fc/ibuffer-project-generate-filter-groups)
-  :config
-  (setq ibuffer-project-use-cache t)
-  (defun fc/ibuffer-project-generate-filter-groups ()
-    (setq ibuffer-filter-groups
-          (ibuffer-project-generate-filter-groups))))
+(use-package ibuffer-vc
+  :hook (ibuffer . ibuffer-vc-set-filter-groups-by-vc-root))
 
 (use-package gcmh
   :config
@@ -176,7 +170,20 @@
   (dired-mode . material-icons-dired-icons-mode)
   (ibuffer-mode . material-icons-ibuffer-icons-mode)
   :init
-  (setq material-icons-size 22))
+  (setq material-icons-size 22
+        material-icons-ibuffer-formats
+        '((mark modified read-only locked " "
+                (icon 2 2)
+                (name 18 18 :left :elide)
+                " "
+                (size-h 9 -1 :right)
+                " "
+                (mode 16 16 :left :elide)
+                " "
+                vc-status-mini
+                " "
+                vc-relative-file)
+          (mark " " (name 16 -1) " " filename-and-process))))
 
 (use-package wdired
   :after dired

@@ -121,13 +121,28 @@
                     module-name package-name)
        "-L" "mods")))
 
+(define-command (refresh-packages-command args)
+  ((invoke "ref")
+   (category 'system)
+   (synopsis "refresh package")
+   (help "[PACKAGE] [MODULE?]
+  Refresh emacs packages in module."))
 
+  (let* ((package-name (or (car args) ""))
+         (module-name (or (and (pair? (cdr args))
+                               (cadr args))
+                          "emacs-xyz")))
+    ($ "guix" "refresh"
+       "-e" (format #f "(@ (zfc packages ~a) ~a)"
+                    module-name package-name)
+       "-L" "mods")))
 
 (blueprint
  (commands
   (list
    edit-sops-command
    build-packages-command
+   refresh-packages-command
    install-system-command
    update-nix-command
    update-guix-command
