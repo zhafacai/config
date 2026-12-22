@@ -33,8 +33,8 @@ do
   require("satellite").setup({})
 end
 do
-  vim.pack.add({{src = "https://github.com/aileot/emission.nvim"}})
-  require("emission").setup({attach = {excluded_filetypes = {"oil"}}})
+  vim.pack.add({{src = "https://github.com/aileot/ephemeral-diff.nvim"}})
+  require("ephemeral-diff").setup({attach = {excluded_filetypes = {"oil"}}})
 end
 do
   vim.pack.add({{src = "https://github.com/uga-rosa/ccc.nvim"}})
