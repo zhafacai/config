@@ -3353,7 +3353,7 @@ here is =sops= secrets config for my dae config.
 "git"
 "jujutsu"
 "file"
-"neovim"
+;; "neovim"
 "neofetch"
 "curl"
 "7zip"

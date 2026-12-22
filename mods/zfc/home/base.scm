@@ -66,7 +66,7 @@
      "git"
      "jujutsu"
      "file"
-     "neovim"
+     ;; "neovim"
      "neofetch"
      "curl"
      "7zip"
