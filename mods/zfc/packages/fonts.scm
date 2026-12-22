@@ -7,7 +7,7 @@
 (define-public font-lxgw-markergothic
   (package
    (name "font-lxgw-markergothic")
-   (version "1.013")
+   (version "1.016")
    (source
     (origin
      (method url-fetch)
@@ -16,7 +16,7 @@
 		   version "/LxgwMarkerGothic-v" version ".zip"))
      (sha256
       (base32
-       "03qxgm6dffib4hvvl7fwyfg8gh9f6924fmbxk9pd0x514bdrh6rk"))))
+       "1yarn9a94hp27xvxqid95kxk6ssrza6nm1lycmnyd1wmq76cwbv6"))))
    (build-system font-build-system)
    (home-page
 	"https://github.com/lxgw/LxgwMarkerGothic")
