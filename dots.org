@@ -2709,6 +2709,9 @@ emacs-gptel-annotate
 agent-shell
 #+begin_src emacs-lisp
 (use-package agent-shell
+  :init
+  (with-eval-after-load 'agent-shell-buffer-list
+    (require 'agent-shell))
   :bind
   ("C-c a s" . agent-shell)
   ("C-c a d" . agent-shell-list-buffers)

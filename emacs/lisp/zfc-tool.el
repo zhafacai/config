@@ -465,6 +465,9 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   :after gptel)
 
 (use-package agent-shell
+  :init
+  (with-eval-after-load 'agent-shell-buffer-list
+    (require 'agent-shell))
   :bind
   ("C-c a s" . agent-shell)
   ("C-c a d" . agent-shell-list-buffers)
