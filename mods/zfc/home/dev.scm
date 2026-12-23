@@ -15,7 +15,7 @@
 (define %zfc-dev-packages
   (append
    (list
-    blue
+    ;; blue
     )
    ;; Core CLI tools unrelated to the Emacs set; everything Emacs needs
    ;; (its own packages plus the programs it shells out to) comes from

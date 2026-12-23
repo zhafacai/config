@@ -198,6 +198,9 @@
 (use-package blue
   :bind
   ("C-c b" . blue-run-command)
+  :config
+  ;; use blue binary from current env
+  (setq blue-binary "blue")
   :init
   ;; Enable custom filters to handle different escape sequences in compilation
   ;; and comint buffers.

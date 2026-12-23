@@ -2373,6 +2373,9 @@ sops
 (use-package blue
   :bind
   ("C-c b" . blue-run-command)
+  :config
+  ;; use blue binary from current env
+  (setq blue-binary "blue")
   :init
   ;; Enable custom filters to handle different escape sequences in compilation
   ;; and comint buffers.
@@ -3923,7 +3926,7 @@ notmuch tag +ai -- 'from:openai.com or from:openrouter.ai or from:nvidia.com or 
 #+end_src
 ~dev-pkgs~
 #+begin_src scheme :noweb-ref dev-pkgs
-blue
+;; blue
 #+end_src
 *** The rosenthal for =channels.scm=
 ~channels~
