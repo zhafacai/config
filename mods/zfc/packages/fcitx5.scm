@@ -6,6 +6,7 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (gnu packages base)
   #:use-module (gnu packages machine-learning)
+  #:use-module (gnu packages python)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages fcitx5)
@@ -15,55 +16,55 @@
 ;; TODO use this in guix
 (define-public fcitx5-wowtype
   (package
-    (name "fcitx5-wowtype")
-    (version "0.7.18")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-              (url "https://github.com/Gloridust/WowType")
-              (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "154ha9qjc50wl8lg1y7x1s6ip9anyv68s0jm0517321p7nk94l5l"))))
-    (build-system cargo-build-system)
-    (arguments
-     (list
-      #:install-source? #f
-      #:tests? #f
-      #:phases
-      #~(modify-phases %standard-phases
-          (replace 'install
-            (lambda* (#:key outputs #:allow-other-keys)
-              (let* ((out (assoc-ref outputs "out"))
-                     (bin (string-append out "/bin")))
-                (mkdir-p bin)
-                (for-each (lambda (file)
-                            (when (file-exists? file)
-                              (install-file file bin)))
-                          '("target/release/wowtype-voice-daemon"
-                            "target/release/wowtype-settings")))))
-          (add-after 'install 'build-fcitx5-addon
-            (lambda* (#:key inputs #:allow-other-keys)
-              (invoke "cmake" "-B" "build-addon" "-S" "fcitx5-addon"
-                      (string-append "-DCMAKE_INSTALL_PREFIX=" #$output))
-              (invoke "cmake" "--build" "build-addon")
-              (invoke "cmake" "--install" "build-addon")))
-          (add-after 'build-fcitx5-addon 'install-data
-            (lambda _
-              (let ((data-dir (string-append #$output "/share/wowtype")))
-                (when (file-exists? "data")
-                  (copy-recursively "data" data-dir))))))))
-    (native-inputs
-     (list cmake pkg-config))
-    (inputs
-     (cons* fcitx5 gtk alsa-lib llama-cpp
-            (lookup-cargo-inputs 'fcitx5-wowtype)))
-    (home-page "https://github.com/Gloridust/WowType")
-    (synopsis "Pinyin and offline voice input method for fcitx5")
-    (description
-     "WowType is a fcitx5 input method featuring full-sentence pinyin, typo tolerance, and offline voice input.")
-    (license license:gpl3+)))
+   (name "fcitx5-wowtype")
+   (version "0.7.19")
+   (source
+    (origin
+     (method git-fetch)
+     (uri (git-reference
+           (url "https://github.com/Gloridust/WowType")
+           (commit (string-append "v" version))))
+     (file-name (git-file-name name version))
+     (sha256
+      (base32 "0k99b5gggbhxnq7jfci7zd39d016y8v8x7b948jj2dc5rmbqzy0h"))))
+   (build-system cargo-build-system)
+   (arguments
+    (list
+     #:install-source? #f
+     #:tests? #f
+     #:phases
+     #~(modify-phases %standard-phases
+                      (replace 'install
+                               (lambda* (#:key outputs #:allow-other-keys)
+                                 (let* ((out (assoc-ref outputs "out"))
+                                        (bin (string-append out "/bin")))
+                                   (mkdir-p bin)
+                                   (for-each (lambda (file)
+                                               (when (file-exists? file)
+                                                 (install-file file bin)))
+                                             '("target/release/wowtype-voice-daemon"
+                                               "target/release/wowtype-settings")))))
+                      (add-after 'install 'build-fcitx5-addon
+                                 (lambda* (#:key inputs #:allow-other-keys)
+                                   (invoke "cmake" "-B" "build-addon" "-S" "fcitx5-addon"
+                                           (string-append "-DCMAKE_INSTALL_PREFIX=" #$output))
+                                   (invoke "cmake" "--build" "build-addon")
+                                   (invoke "cmake" "--install" "build-addon")))
+                      (add-after 'build-fcitx5-addon 'install-data
+                                 (lambda _
+                                   (let ((data-dir (string-append #$output "/share/wowtype")))
+                                     (when (file-exists? "data")
+                                       (copy-recursively "data" data-dir))))))))
+   (native-inputs
+    (list cmake pkg-config))
+   (inputs
+    (cons* fcitx5 gtk alsa-lib llama-cpp python
+           (lookup-cargo-inputs 'fcitx5-wowtype)))
+   (home-page "https://github.com/Gloridust/WowType")
+   (synopsis "Pinyin and offline voice input method for fcitx5")
+   (description
+    "WowType is a fcitx5 input method featuring full-sentence pinyin, typo tolerance, and offline voice input.")
+   (license license:gpl3+)))
 
 
 (define rust-aead-0.5.2
