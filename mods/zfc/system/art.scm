@@ -162,7 +162,7 @@
   									             (append (list (local-file (config-files-path "system/signing-key.pub"))
   									                           (local-file (config-files-path "system/guix-moe.pub")))
   									                     %default-authorized-guix-keys))
-  									            (substitute-urls '("https://mirror.sjtu.edu.cn/guix/"
+  									            (substitute-urls '("https://ftp.sjtu.edu.cn/guix/"
   																   "https://cache-cdn.guix.moe"
   									                               "https://substitutes.nonguix.org"
   									                               "https://ci.guix.gnu.org"))))
