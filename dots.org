@@ -3616,13 +3616,14 @@ other home environments.
 ;; they did when the list was inlined in dev.scm, so output selection is
 ;; unchanged.
 ;;
-;; A procedure rather than a variable, so that no lookup runs while this module
-;; is still being defined: consulting the package database loads every module on
-;; the load path, the other entry files of this tree included, and those would
-;; then see a half-loaded module and report %zfc-emacs-packages as unbound.
+;; A procedure rather than a variable, so that no lookup runs while
+;; this module is still being defined: consulting the package database
+;; loads every module on the load path, the other entry files of this
+;; tree included, and those would then see a half-loaded module and
+;; report %zfc-emacs-packages as unbound.
 (define-public (%zfc-emacs-packages)
-  (cons emacs-pgtk/zfc
-        ;; (specification->package "emacs-pgtk")
+  (cons (specification->package "emacs-pgtk")
+        ;; emacs-pgtk/zfc
         (append-map (lambda (dep)
                       (if (package? dep)
                           (list dep)
