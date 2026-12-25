@@ -3,6 +3,7 @@
   #:use-module (guix packages)
   #:use-module (srfi srfi-1)
   #:use-module (zfc packages emacs-xyz)
+  #:use-module (zfc packages emacs)
   #:use-module (zfc home packages rime-ice))
 
 ;; A dependency is either a channel package specification (a string) or, for a
@@ -152,7 +153,7 @@
    "starship"
    "zoxide"
    "fzf"
-   ;; I need GUIX_GTK3_IM_MODULE_FILE in wsl2
+   ;; need GUIX_GTK3_IM_MODULE_FILE in wsl2
    "fcitx5"
    ))
 
@@ -168,7 +169,8 @@
 ;; the load path, the other entry files of this tree included, and those would
 ;; then see a half-loaded module and report %zfc-emacs-packages as unbound.
 (define-public (%zfc-emacs-packages)
-  (cons (specification->package "emacs-pgtk")
+  (cons emacs-pgtk/zfc
+        ;; (specification->package "emacs-pgtk")
         (append-map (lambda (dep)
                       (if (package? dep)
                           (list dep)
