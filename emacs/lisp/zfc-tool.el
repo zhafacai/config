@@ -207,7 +207,8 @@
   (blue-prettify-compilation-mode 1))
 
 (use-package herd
-  :commands (herd))
+  :bind
+  ("C-c H" . herd))
 
 (use-package ghostel
   :ensure t

@@ -2388,7 +2388,8 @@ sops
 Herd
  #+begin_src emacs-lisp
 (use-package herd
-  :commands (herd))
+  :bind
+  ("C-c H" . herd))
  #+end_src
 #+begin_src scheme :noweb-ref emacs-packages
 emacs-herd
