@@ -207,6 +207,7 @@
   (blue-prettify-compilation-mode 1))
 
 (use-package herd
+  ;; :load-path "~/pore/herd.el"
   :bind
   ("C-c H" . herd))
 

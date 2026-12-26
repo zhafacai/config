@@ -328,7 +328,7 @@
 (define-public emacs-herd
   (package
    (name "emacs-herd.el")
-   (version "0.1.0")
+   (version "0.1.1")
    (source
     (origin
      (method git-fetch)
@@ -337,7 +337,7 @@
            (commit (string-append "v" version))))
      (file-name (git-file-name name version))
      (sha256
-      (base32 "053115f4bxppp2j57jpig00bydrxy04szca8b5adh47qg6mc2xln"))))
+      (base32 "05wxqrfgpg5xb842xn5xpzxl5zs3mkqn1yjz7jzc1aiabyx8nd4n"))))
    (build-system emacs-build-system)
    (home-page "https://github.com/zhafacai/herd.el")
    (synopsis "Shepherd interface for emacs.")

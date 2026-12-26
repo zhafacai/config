@@ -2388,6 +2388,7 @@ sops
 Herd
  #+begin_src emacs-lisp
 (use-package herd
+  ;; :load-path "~/pore/herd.el"
   :bind
   ("C-c H" . herd))
  #+end_src
