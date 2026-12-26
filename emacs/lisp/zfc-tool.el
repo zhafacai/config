@@ -206,6 +206,9 @@
   ;; and comint buffers.
   (blue-prettify-compilation-mode 1))
 
+(use-package herd
+  :commands (herd))
+
 (use-package ghostel
   :ensure t
   :custom

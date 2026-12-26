@@ -324,3 +324,23 @@
    (description
     "Hands Org TODO entries to agent-shell.")
    (license license:gpl3+)))
+
+(define-public emacs-herd
+  (package
+   (name "emacs-herd.el")
+   (version "0.1.0")
+   (source
+    (origin
+     (method git-fetch)
+     (uri (git-reference
+           (url "https://github.com/zhafacai/herd.el")
+           (commit (string-append "v" version))))
+     (file-name (git-file-name name version))
+     (sha256
+      (base32 "053115f4bxppp2j57jpig00bydrxy04szca8b5adh47qg6mc2xln"))))
+   (build-system emacs-build-system)
+   (home-page "https://github.com/zhafacai/herd.el")
+   (synopsis "Shepherd interface for emacs.")
+   (description
+    "Shepherd interface for emacs.")
+   (license license:gpl3+)))

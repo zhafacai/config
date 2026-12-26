@@ -2369,7 +2369,7 @@ sops
 "emacs-yaml-mode"
 #+end_src
  Blue
-#+begin_src emacs-lisp
+ #+begin_src emacs-lisp
 (use-package blue
   :bind
   ("C-c b" . blue-run-command)
@@ -2380,10 +2380,18 @@ sops
   ;; Enable custom filters to handle different escape sequences in compilation
   ;; and comint buffers.
   (blue-prettify-compilation-mode 1))
-#+end_src
-~emacs-packages~
+ #+end_src
+ ~emacs-packages~
 #+begin_src scheme :noweb-ref emacs-packages
 "emacs-blue"
+#+end_src
+Herd
+ #+begin_src emacs-lisp
+(use-package herd
+  :commands (herd))
+ #+end_src
+#+begin_src scheme :noweb-ref emacs-packages
+emacs-herd
 #+end_src
 ghostel
 #+begin_src emacs-lisp

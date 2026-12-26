@@ -115,6 +115,7 @@
    "emacs-sops"
    "emacs-yaml-mode"
    "emacs-blue"
+   emacs-herd
    "emacs-consult-ghostel"
    "emacs-ben"
    "direnv"

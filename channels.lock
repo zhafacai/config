@@ -2,7 +2,7 @@
        (name 'guix)
        (url "https://mirror.nju.edu.cn/git/guix.git")
        (branch "master")
-       (commit "2cf263c97b7b56d50dfabd3b9659bdf0d2a43abc")
+       (commit "f511dbeb4e66aedffe9e95363bf420bae0ece109")
        (introduction
         (make-channel-introduction
          "9edb3f66fd807b096b48283debdcddccfea34bad"
